@@ -1,0 +1,9 @@
+Release Notes v1.0
+
+New feature:
+- Added a redesigned home dashboard with quick access cards and improved navigation.
+
+Known issues:
+- Some users may experience slow performance on older devices.
+- A small number of sessions may crash when opening settings.
+

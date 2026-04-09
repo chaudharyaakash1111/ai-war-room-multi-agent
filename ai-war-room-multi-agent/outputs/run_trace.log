@@ -1,0 +1,79 @@
+[INFO] Step 1: Running Data Agent
+[INFO] DataAgent started
+[INFO] Input received: metrics_path=C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\data\metrics.csv
+[INFO] Calling analyze_metrics()
+[INFO] Metrics tool started
+[INFO] Loading metrics file: C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\data\metrics.csv
+[INFO] Metrics summary: {'avg_conversion': 0.12610000000000002, 'avg_retention': 0.41479999999999995, 'max_crash_rate': 0.082, 'avg_latency': 248.1}
+[INFO] Metrics tool completed
+[INFO] Calling detect_anomalies()
+[INFO] Anomaly detection started
+[INFO] Loading metrics file: C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\data\metrics.csv
+[INFO] Anomalies detected: [{'date': '2026-04-07', 'crash_rate': 0.082, 'retention_d1': 0.378}]
+[INFO] Anomaly detection completed
+[INFO] DataAgent output: {'metrics_summary': {'avg_conversion': 0.12610000000000002, 'avg_retention': 0.41479999999999995, 'max_crash_rate': 0.082, 'avg_latency': 248.1}, 'anomalies': [{'date': '2026-04-07', 'crash_rate': 0.082, 'retention_d1': 0.378}]}
+[INFO] DataAgent completed
+[INFO] Step 2: Running Marketing Agent
+[INFO] MarketingAgent started
+[INFO] Input received: feedback_path=C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\data\feedback.txt
+[INFO] Calling analyze_sentiment()
+[INFO] Sentiment tool started
+[INFO] Loading feedback file: C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\data\feedback.txt
+[INFO] Sentiment summary: {'positive': 14, 'negative': 15, 'neutral': 0}
+[INFO] Sentiment tool completed
+[INFO] MarketingAgent output: {'sentiment_summary': {'positive': 14, 'negative': 15, 'neutral': 0}}
+[INFO] MarketingAgent completed
+[INFO] Step 3: Running Customer Support Agent
+[INFO] CustomerSupportAgent started
+[INFO] Input received: feedback_path=C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\data\feedback.txt
+[INFO] Input received: release_notes_path=C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\data\release_notes.txt
+[INFO] CustomerSupportAgent output: {'support_topics': ['app crashing', 'slow performance', 'known issues documented'], 'escalations': 3, 'status': 'reviewed'}
+[INFO] CustomerSupportAgent completed
+[INFO] Step 4: Running Risk Agent
+[INFO] RiskAgent started
+[INFO] Input received: data_output={'metrics_summary': {'avg_conversion': 0.12610000000000002, 'avg_retention': 0.41479999999999995, 'max_crash_rate': 0.082, 'avg_latency': 248.1}, 'anomalies': [{'date': '2026-04-07', 'crash_rate': 0.082, 'retention_d1': 0.378}]}
+[INFO] Input received: marketing_output={'sentiment_summary': {'positive': 14, 'negative': 15, 'neutral': 0}}
+[INFO] Input received: support_output={'support_topics': ['app crashing', 'slow performance', 'known issues documented'], 'escalations': 3, 'status': 'reviewed'}
+[INFO] RiskAgent output: {'risks': ['High crash rate', 'Metric anomalies detected', 'Negative sentiment', 'Support escalations']}
+[INFO] RiskAgent completed
+[INFO] Step 5: Running PM Agent
+[INFO] PMAgent started
+[INFO] Input received: data_output={'metrics_summary': {'avg_conversion': 0.12610000000000002, 'avg_retention': 0.41479999999999995, 'max_crash_rate': 0.082, 'avg_latency': 248.1}, 'anomalies': [{'date': '2026-04-07', 'crash_rate': 0.082, 'retention_d1': 0.378}]}
+[INFO] Input received: marketing_output={'sentiment_summary': {'positive': 14, 'negative': 15, 'neutral': 0}}
+[INFO] Input received: risk_output={'risks': ['High crash rate', 'Metric anomalies detected', 'Negative sentiment', 'Support escalations']}
+[INFO] Input received: support_output={'support_topics': ['app crashing', 'slow performance', 'known issues documented'], 'escalations': 3, 'status': 'reviewed'}
+[INFO] PM summary: Decision: Rollback. Crashes high: True. Anomalies: 1. Positive sentiment: 14. Negative sentiment: 15. Risks identified: 4.
+[INFO] PMAgent output: {'decision': 'Rollback', 'confidence_score': 0.3, 'action_plan': ['Revert release', 'Fix bugs'], 'communication_plan': 'Notify users of rollback', 'summary': 'Decision: Rollback. Crashes high: True. Anomalies: 1. Positive sentiment: 14. Negative sentiment: 15. Risks identified: 4.'}
+[INFO] PMAgent completed
+[INFO] Step 6: Final decision generated
+[INFO] Final output saved to C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\outputs\final_output.json
+[INFO] Final output:
+{
+  "decision": "Rollback",
+  "rationale": "Decision: Rollback. Crashes high: True. Anomalies: 1. Positive sentiment: 14. Negative sentiment: 15. Risks identified: 4.",
+  "risks": [
+    "High crash rate",
+    "Metric anomalies detected",
+    "Negative sentiment",
+    "Support escalations"
+  ],
+  "action_plan": [
+    "Revert release",
+    "Fix bugs"
+  ],
+  "communication_plan": "Notify users of rollback",
+  "confidence_score": 0.3,
+  "timestamp": "2026-04-09T16:46:35.028926Z",
+  "support": {
+    "support_topics": [
+      "app crashing",
+      "slow performance",
+      "known issues documented"
+    ],
+    "escalations": 3,
+    "status": "reviewed"
+  }
+}
+[INFO] Final decision: Rollback
+[INFO] JSON saved to: C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\outputs\final_output.json
+[INFO] Trace log saved to: C:\Users\chaud\OneDrive\Desktop\ai-war-room-multi-agent\outputs\run_trace.log

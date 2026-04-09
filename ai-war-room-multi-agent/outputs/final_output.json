@@ -1,0 +1,26 @@
+{
+  "decision": "Rollback",
+  "rationale": "Decision: Rollback. Crashes high: True. Anomalies: 1. Positive sentiment: 14. Negative sentiment: 15. Risks identified: 4.",
+  "risks": [
+    "High crash rate",
+    "Metric anomalies detected",
+    "Negative sentiment",
+    "Support escalations"
+  ],
+  "action_plan": [
+    "Revert release",
+    "Fix bugs"
+  ],
+  "communication_plan": "Notify users of rollback",
+  "confidence_score": 0.3,
+  "timestamp": "2026-04-09T16:46:35.028926Z",
+  "support": {
+    "support_topics": [
+      "app crashing",
+      "slow performance",
+      "known issues documented"
+    ],
+    "escalations": 3,
+    "status": "reviewed"
+  }
+}
